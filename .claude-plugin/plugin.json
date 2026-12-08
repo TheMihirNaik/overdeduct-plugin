@@ -1,0 +1,21 @@
+{
+  "name": "overdeduct",
+  "version": "1.0.0",
+  "description": "Find, check and dispute the deductions KeHE and UNFI take from your payments: what needs you, deadlines, documents, filing packets and dispute letters, from your OverDeduct workspace.",
+  "author": {
+    "name": "OverDeduct",
+    "email": "support@overdeduct.com",
+    "url": "https://www.overdeduct.com"
+  },
+  "homepage": "https://www.overdeduct.com/connect",
+  "license": "MIT",
+  "keywords": [
+    "deductions",
+    "cpg",
+    "kehe",
+    "unfi",
+    "accounts receivable",
+    "disputes"
+  ],
+  "privacyPolicyUrl": "https://www.overdeduct.com/privacy#ai-assistants"
+}

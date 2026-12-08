@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "overdeduct": {
+      "type": "http",
+      "url": "https://www.overdeduct.com/api/mcp"
+    }
+  }
+}
