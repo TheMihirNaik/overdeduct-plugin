@@ -1,6 +1,6 @@
 ---
 name: weekly-deductions-review
-description: Use for a weekly pass over OverDeduct deductions: deadlines, what's worth disputing, documents to find, money back.
+description: "Use for a weekly pass over OverDeduct deductions: deadlines, what's worth disputing, documents to find, money back."
 ---
 
 # Weekly deductions review
