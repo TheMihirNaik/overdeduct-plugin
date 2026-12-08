@@ -1,5 +1,6 @@
 {
   "name": "overdeduct",
+  "displayName": "OverDeduct",
   "version": "1.0.0",
   "description": "Find, check and dispute the deductions KeHE and UNFI take from your payments: what needs you, deadlines, documents, filing packets and dispute letters, from your OverDeduct workspace.",
   "author": {
@@ -17,5 +18,9 @@
     "accounts receivable",
     "disputes"
   ],
-  "privacyPolicyUrl": "https://www.overdeduct.com/privacy#ai-assistants"
+  "privacyPolicyUrl": "https://www.overdeduct.com/privacy#ai-assistants",
+  "repository": "https://github.com/TheMihirNaik/overdeduct-plugin",
+  "supportUrl": "https://www.overdeduct.com/contact",
+  "documentationUrl": "https://www.overdeduct.com/connect",
+  "termsOfServiceUrl": "https://www.overdeduct.com/terms"
 }
