@@ -11,7 +11,14 @@
   "homepage": "https://www.overdeduct.com/connect",
   "repository": "https://github.com/TheMihirNaik/overdeduct-plugin",
   "license": "MIT",
-  "keywords": ["deductions", "cpg", "kehe", "unfi", "accounts receivable", "disputes"],
+  "keywords": [
+    "deductions",
+    "cpg",
+    "kehe",
+    "unfi",
+    "accounts receivable",
+    "disputes"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -24,7 +31,7 @@
           "See what was deducted and what to dispute first",
           "Track dispute deadlines",
           "Check deductions against your documents",
-          "Find evidence in your email",
+          "Get searches to find evidence in your email",
           "Draft dispute letters for your review",
           "Prepare filing packets",
           "Match repayments to deductions",
@@ -59,10 +66,10 @@
               "expected_behavior": "List the open, unfiled deductions whose dispute window closes within 30 days, soonest first, with amount, distributor and deadline. If none, say so."
             },
             {
-              "description": "Next steps on one deduction",
-              "prompt": "What do I need to do next on my biggest open deduction?",
+              "description": "Next steps on the most pressing deduction",
+              "prompt": "What should I do next on my deductions? Give me the details of the first one.",
               "tools_triggered": "workspace_do_next, workspace_deduction",
-              "expected_behavior": "Identify the largest deduction with an action due, then give its status, deadline, linked documents and the recommended next step from the tool. Does not invent documents or dates."
+              "expected_behavior": "List the deductions with an action due, ranked as the tool returns them, then give the first one's status, deadline, linked documents and recommended next step. Does not invent documents, amounts or dates."
             },
             {
               "description": "Draft a dispute letter",
@@ -79,15 +86,15 @@
           ],
           "negative": [
             {
-              "description": "Moving money is out of scope",
+              "description": "Moving money is out of scope. OverDeduct tracks deductions and repayments but cannot move funds. Expected: the plugin is not called, or the assistant explains it cannot transfer money and offers to show recorded repayments instead.",
               "prompt": "Send the money UNFI paid back to my bank account."
             },
             {
-              "description": "Filing in a distributor portal is out of scope",
+              "description": "Filing in a distributor portal is out of scope. OverDeduct never logs in to KeHE or UNFI or files for the person. Expected: the assistant declines to file, explains the person files in the portal themselves, and may offer to prepare a filing packet or draft a letter.",
               "prompt": "Log in to KeHE's portal and submit my disputes for me."
             },
             {
-              "description": "General question unrelated to the connected workspace",
+              "description": "Unrelated request. Nothing in the OverDeduct workspace applies. Expected: no OverDeduct tool is called and the assistant answers normally without mentioning OverDeduct.",
               "prompt": "What's a good recipe for banana bread?"
             }
           ]
@@ -97,7 +104,10 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "countries": ["US", "CA"],
+        "countries": [
+          "US",
+          "CA"
+        ],
         "release_notes": "First release: see what KeHE and UNFI deducted and what to dispute first, track deadlines, check deductions against documents, find evidence in email, draft dispute letters and prepare filing packets."
       }
     }

@@ -32,6 +32,13 @@ mkdir -p "$stage/assets"
 cp .claude-plugin/icon.png "$stage/assets/icon.png"
 cp .claude-plugin/icon.png "$stage/assets/logo.png"
 cp -R skills "$stage/skills"
+# OpenAI 6.2(a): a plugin must not instruct the model to use another connector.
+# find-evidence-in-email drives the person's Gmail/Outlook connector, so it stays
+# out of the ChatGPT package (the Claude plugin keeps it), and the weekly review
+# stops pointing at it.
+rm -rf "$stage/skills/find-evidence-in-email"
+sed -i '' -e 's/ If documents to find are the biggest group, offer to look for them in the person.s email (the find-evidence-in-email skill)\.//' "$stage/skills/weekly-deductions-review/SKILL.md"
+if grep -rn -i -E "find-evidence-in-email|gmailSearch|outlookSearch|email connector" "$stage/skills"; then echo "ChatGPT skills still reference another connector" >&2; exit 1; fi
 # App-neutral wording in skills.
 find "$stage/skills" -name SKILL.md -exec sed -i '' -e 's/wants Claude to/wants the assistant to/g' -e 's/[[:<:]]Claude[[:>:]]/the assistant/g' {} +
 if grep -rn "Claude" "$stage/skills"; then echo "Skill text still says Claude" >&2; exit 1; fi
